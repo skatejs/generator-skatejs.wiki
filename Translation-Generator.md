@@ -20,11 +20,11 @@ This will do a few things:
 
 ## Using the Translation Helper
 
-The translation helper exports a function that returns a helper function to turns keys into their translation strings.
+In order to translate some strings, we first need to create ourselves a translation helper function, which we will address as `t`.
 
-_What?_
+`t` is created by calling `createTranslationHelper`, which is imported from `src/util/translation.js`.  You give `createTranslationHelper` the locale you want to translate for, and the resulting `t` function takes the translation keys.  If this seems a little magical, I suggest reading up on [Closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures). Creating `t` in this way avoids needing to store the current locale in a specific way; see below for a few approaches.
 
-Yes; a function returning a function, a [factory function][]! Let's look at a quick code example
+A basic example of using it is as follows:
 
 ```javascript
 import createTranslationHelper from '../../util/translation.js';
@@ -32,7 +32,7 @@ import createTranslationHelper from '../../util/translation.js';
 const t = createTranslationHelper('en-US');
 ```
 
-Now, `t` is a helper function used for translating keys into `en-US`!  If you had a `YAML` file at `translations/en-US.yml` with the following structure:
+Now, `t` is a function used for translating keys into `en-US`!  If you had a `YAML` file at `translations/en-US.yml` with the following structure:
 
 ```yaml
 greeting: Hello World
@@ -41,7 +41,8 @@ greeting: Hello World
 You could use `t` like so:
 
 ```javascript
-const greeting = t('greeting'); // -> Hello World
+const greeting = t('greeting');
+console.log(greeting); // -> Hello World
 ```
 
 or in JSX
@@ -54,17 +55,17 @@ or in JSX
 
 ## Working with Multiple Locales
 
-Now, why is this actually useful? Imagine you instead need to localize your component for `en-US` and `fr-FR`.  You might still have the `en-US` file shown above, but in addition, have the following content at `translations/fr-FR.yml`:
+Now, why is this actually useful? Imagine you need to localize your component for `en-US` and `fr-FR`.  You might still have the `en-US` file shown above, but in addition, have the following content at `translations/fr-FR.yml`:
 
 ```yaml
 greeting: Bonjour le monde
 ```
 
-Now, you can dynamically pass the locale to `createTranslationHelper`; the locale passed there will be matched against the filename within `translations/`, and that's the file that `greeting` will be looked up on.
+You can dynamically pass the locale to `createTranslationHelper`; the locale passed there will be matched against the filename within `translations/`, and that's the file that `greeting` will be looked up on. This works for any number of locales that you need to support, without needing any kind of conditional logic to show the
 
 ## Providing the Locale
 
-Since we now know how to manage multiple locales, we still need to determine how we detect and provide that configuration.
+Now that we know how to manage multiple locales, we still need to determine how we detect and provide that configuration to `createTranslationHelper`.
 
 One option is create an attribute on your component, and pass it in from wherever your component is used.  That might look like this:
 
@@ -104,7 +105,7 @@ This component could then be used like:
 <localized-hello-world locale="en-US"></localized-hello-world>
 ```
 
-to provide it in English, or providing `locale="fr-FR"` for French.
+to render the text in English, or providing `locale="fr-FR"` for French.
 
 ## Organizing Translations
 
