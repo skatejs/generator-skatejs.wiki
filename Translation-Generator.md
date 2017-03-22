@@ -2,7 +2,7 @@ Many applications do not need to be translated into multiple languages. However,
 
 In order to manage these translations, this generator allows you to create [`YAML`](http://yaml.org/) files that make keys to the display values. `YAML` is great for this because it's both easy to manipulate using automated tools, but also
 
-## Usage
+## Using the Generator
 
 This generator only takes a single argument at this time; the `locale` you want to generate a translation for:
 
