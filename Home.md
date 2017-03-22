@@ -1,1 +1,1 @@
-Foo
+# Skate.js Yeoman Generator
