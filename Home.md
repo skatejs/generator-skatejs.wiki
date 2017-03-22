@@ -5,7 +5,7 @@ This is a [Yeoman](http://yeoman.io/) generator for building Web Component using
 - ESLint (Code Quality)
 - Sass (Styles)
 - Webpack (Build Tool)
-- YAML (Translation)
+- YAML (Translation management)
 
 Unlike other scaffolding tools, Yeoman generators allow for a uniquely interactive experience that is easier to use than simple build commands.  This tool was created as part of an effort to promote UI element re-use at [Nest](https://nest.com/).
 
