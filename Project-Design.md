@@ -53,3 +53,5 @@ import MyComponent from './components/my-component/component.js';
 
 define(MyComponent);
 ```
+
+You'll need to replace the reference to `skate` as a global in each of your `component.js` files, plus `src/index.js` and `src/util/style.js` (and anywhere else you might have used it).
