@@ -1,5 +1,3 @@
-# Component Generator
-
 One of the very powerful concepts when component-izing your user interface is the ability to compose multiple components together, rendering the same UI in multiple places.  As you break things apart, you'll likely need to define multiple components besides the one that is generated for you.
 
 ## Usage
