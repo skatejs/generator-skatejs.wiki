@@ -1,3 +1,3 @@
 ### Sub-Generators
 
-- [[Component|subgenerator: component]]
+- [[Component|component generator]]
