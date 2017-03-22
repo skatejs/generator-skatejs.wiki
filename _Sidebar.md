@@ -2,7 +2,7 @@
 
 - [[Usage|app generator]]
 - [[Project Structure|directory structure]]
-- [[Design decisions|project design]]
+- [[Design Decisions|project design]]
 
 ### Sub-Generators
 
