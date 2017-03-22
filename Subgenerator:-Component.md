@@ -10,7 +10,7 @@ This generator only takes a single argument: the name of the component to create
 yo skatejs:component my-new-component
 ```
 
-<blockquote class="imgur-embed-pub" lang="en" data-id="a/4SsON"><a href="//imgur.com/4SsON"></a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>
+![Component Subgenerator Basic Usage](http://i.imgur.com/Gxol4kW.gif)
 
 This will do a number of things:
 
@@ -21,7 +21,8 @@ This will do a number of things:
 
 That last part is where things get a little tricky; see below for more details.
 
-## Differences from React
+## Automatically Defining Components
 
-If you're familiar with 
+Part of Webpack's power is the fact that, instead of pointing the tool at a directory to assemble, you instead give it an entrypoint; everything that is imported from that file (and from those files) are built into your output.  This, however, means that your new component needs to be imported!
 
+Instead of forcing you, dear reader, to remember to import and define the component manually, the generator will do this for you! You will be prompted before any changes to your files are made, though, and can easily see the difference between the before/after and choose to refuse the changes if you're not comfortable with the tool doing it automatically.  As you can see in the GIF above, two new lines are provided; importing and then defining the new component. It will not be included in your package if those are not present, so if you decide not to allow the generator to modify your files, you will need to do those steps yourself.
